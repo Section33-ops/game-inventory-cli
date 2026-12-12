@@ -17,7 +17,7 @@ public class GameInventory {
 
     public Game searchForGame(String gameTitle) {
         for (Game game : games) {
-            if (game.title.equalsIgnoreCase(gameTitle)){
+            if (game.getTitle().equalsIgnoreCase(gameTitle)){
                 return game;
             }
         }
@@ -25,7 +25,7 @@ public class GameInventory {
     }
 
     public boolean removeGame(String gameTitle) {
-        return games.removeIf(game -> game.title.equalsIgnoreCase(gameTitle));
+        return games.removeIf(game -> game.getTitle().equalsIgnoreCase(gameTitle));
 
     }
 

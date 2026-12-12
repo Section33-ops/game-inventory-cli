@@ -57,7 +57,7 @@ public class Main {
         }
 
         for (Game game : games) {
-            System.out.println(game.title);
+            System.out.println(game.getTitle());
         }
     }
 
