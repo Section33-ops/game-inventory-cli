@@ -1,10 +1,12 @@
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class Main {
 
     public static void main(String[] args){
         Scanner scanner = new Scanner(System.in);
+        GameInventory gameInventory = new GameInventory();
 
         boolean isRunning = true;
 
@@ -15,20 +17,17 @@ public class Main {
             int usrOption = Integer.parseInt(scanner.nextLine());
 
             switch (usrOption){
-                case 1 -> listGames();
-                case 2 -> addGame(scanner);
-                case 3 -> removeGame(scanner);
-                case 4 -> searchForGame(scanner);
+                case 1 -> listGames(gameInventory);
+                case 2 -> addGame(scanner, gameInventory);
+                case 3 -> removeGame(scanner, gameInventory);
+                case 4 -> searchForGame(scanner, gameInventory);
                 case 5 -> isRunning = false;
                 default -> System.out.println("Invalid option. Please choose 1 - 4.");
             }
         }
     }
 
-    private static ArrayList<Game> games = new ArrayList<>();
-
-    public static void addGame(Scanner scanner) {
-
+    public static void addGame(Scanner scanner, GameInventory gameInventory) {
         System.out.println("Add Game");
 
         System.out.println("Enter game title: ");
@@ -41,16 +40,15 @@ public class Main {
         String gameConsole = scanner.nextLine();
 
         System.out.println("Enter game release year: ");
-        int gameReleaseYear = Integer.valueOf(scanner.nextLine());
+        int gameReleaseYear = Integer.parseInt(scanner.nextLine());
 
-        Game game = new Game(gameTitle, gameGenre, gameConsole, gameReleaseYear);
+        gameInventory.addGame(gameTitle, gameGenre, gameConsole, gameReleaseYear);
 
-        saveGame(game);
-
-        System.out.printf("%s added.", game.title);
+        System.out.printf("%s added.", gameTitle);
     }
 
-    public static void listGames() {
+    public static void listGames(GameInventory gameInventory) {
+        List<Game> games = gameInventory.getAllGames();
         System.out.println("Games: ");
 
         if (games.isEmpty()) {
@@ -63,41 +61,31 @@ public class Main {
         }
     }
 
-    public static void searchForGame(Scanner scanner) {
-        System.out.println("Search for a game\nEnter game title:");
-        String searchGameTitle = scanner.nextLine();
-
-        if (games.isEmpty()){
-            System.out.println("No games yet");
-            return;
-        }
-
-        for (Game game : games) {
-            if (game.title.equalsIgnoreCase(searchGameTitle)){
-                System.out.println();
-                System.out.println(game);
-                return;
-            }
-        }
-
-        System.out.println("Game not found.");
-    }
-
-    public static void removeGame(Scanner scanner) {
+    public static void removeGame(Scanner scanner, GameInventory gameInventory) {
         System.out.println("Remove a game\nEnter game title:");
         String removeGameTitle = scanner.nextLine();
 
-        boolean hasRemoved = games.removeIf(game -> game.title.equalsIgnoreCase(removeGameTitle));
+        boolean removeGame = gameInventory.removeGame(removeGameTitle);
 
-        if (hasRemoved) {
+        if (removeGame) {
             System.out.printf("%s has been removed.%n", removeGameTitle);
         } else {
             System.out.println("Game not found");
         }
-
     }
 
-    public static void saveGame(Game game) {
-        games.add(game);
+    public static void searchForGame(Scanner scanner, GameInventory gameInventory) {
+        System.out.println("Search for a game\nEnter game title:");
+        String searchGameTitle = scanner.nextLine();
+
+        Game foundGame = gameInventory.searchForGame(searchGameTitle);
+
+        if (foundGame == null){
+            System.out.println("Game not found");
+            return;
+        } else {
+            System.out.println(foundGame);
+        }
     }
+
 }
