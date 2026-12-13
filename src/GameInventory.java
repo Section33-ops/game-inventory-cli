@@ -5,7 +5,7 @@ import java.util.Scanner;
 public class GameInventory {
     private final ArrayList<Game> games = new ArrayList<>();
 
-    public void addGame(String gameTitle, String gameGenre, Console gameConsole, int gameReleaseYear) {
+    public void addGame(String gameTitle, Genre gameGenre, Console gameConsole, int gameReleaseYear) {
 
         Game game = new Game(gameTitle, gameGenre, gameConsole, gameReleaseYear);
 

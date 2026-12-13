@@ -1,11 +1,11 @@
 public class Game {
 
     private final String title;
-    private String genre;
+    private Genre genre;
     private Console console;
     private int releaseYear;
 
-    Game(String title, String genre, Console console, int releaseYear){
+    Game(String title, Genre genre, Console console, int releaseYear){
         this.title = title;
         this.genre = genre;
         this.console = console;
@@ -20,7 +20,7 @@ public class Game {
         return this.title;
     }
 
-    public String getGenre() {
+    public Genre getGenre() {
         return this.genre;
     }
 
@@ -32,7 +32,7 @@ public class Game {
         return this.releaseYear;
     }
 
-    public void setGenre(String genre) {
+    public void setGenre(Genre genre) {
         this.genre = genre;
     }
 

@@ -33,8 +33,9 @@ public class Main {
         System.out.println("Enter game title: ");
         String gameTitle = scanner.nextLine();
 
-        System.out.println("Enter game genre: ");
-        String gameGenre = scanner.nextLine();
+        System.out.println("1. ACTION | 2. RPG |  3. SHOOTER | 4. SPORTS | 5. OTHER");
+        System.out.println("Enter game genre(1 - 5): ");
+        int gameGenreId = Integer.parseInt(scanner.nextLine());
 
         System.out.println("1. PC | 2. PS5 | 3. XBOX | 4. SWITCH | 5. OTHER");
         System.out.println("Enter game console(1 - 5): ");
@@ -43,6 +44,7 @@ public class Main {
         System.out.println("Enter game release year: ");
         int gameReleaseYear = Integer.parseInt(scanner.nextLine());
 
+        Genre gameGenre = Genre.getGenreFromId(gameGenreId);
         Console gameConsole = Console.getConsoleFromId(gameConsoleId);
 
         gameInventory.addGame(gameTitle, gameGenre, gameConsole, gameReleaseYear);
