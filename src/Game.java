@@ -2,10 +2,10 @@ public class Game {
 
     private final String title;
     private String genre;
-    private String console;
+    private Console console;
     private int releaseYear;
 
-    Game(String title, String genre, String console, int releaseYear){
+    Game(String title, String genre, Console console, int releaseYear){
         this.title = title;
         this.genre = genre;
         this.console = console;
@@ -24,7 +24,7 @@ public class Game {
         return this.genre;
     }
 
-    public String getConsole() {
+    public Console getConsole() {
         return this.console;
     }
 
@@ -36,7 +36,7 @@ public class Game {
         this.genre = genre;
     }
 
-    public void setConsole(String console) {
+    public void setConsole(Console console) {
         this.console = console;
     }
 
