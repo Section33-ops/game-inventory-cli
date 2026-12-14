@@ -1,4 +1,5 @@
 import java.util.List;
+import java.util.Map;
 import java.util.Scanner;
 
 public class Main {
@@ -52,7 +53,7 @@ public class Main {
     }
 
     public static void listGames(GameInventory gameInventory) {
-        List<Game> games = gameInventory.getAllGames();
+        Map<Integer, Game> games = gameInventory.getAllGames();
         System.out.println("Games: ");
 
         if (games.isEmpty()) {
@@ -60,8 +61,8 @@ public class Main {
             return;
         }
 
-        for (Game game : games) {
-            System.out.println(game.getTitle());
+        for (Map.Entry<Integer, Game> gameEntry : games.entrySet()) {
+            System.out.println(gameEntry.getValue().getTitle());
         }
     }
 

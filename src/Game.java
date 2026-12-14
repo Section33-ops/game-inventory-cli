@@ -4,8 +4,12 @@ public class Game {
     private Genre genre;
     private Console console;
     private int releaseYear;
+    private static int id;
+    private int gameId;
 
     Game(String title, Genre genre, Console console, int releaseYear){
+        id++;
+        gameId = id;
         this.title = title;
         this.genre = genre;
         this.console = console;
@@ -14,6 +18,10 @@ public class Game {
 
     Game(String title){
         this.title = title;
+    }
+
+    public int getGameId() {
+        return gameId;
     }
 
     public String getTitle() {
