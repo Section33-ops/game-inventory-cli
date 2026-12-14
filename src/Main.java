@@ -4,7 +4,7 @@ import java.util.Scanner;
 
 public class Main {
 
-    public static void main(String[] args){
+    public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         GameInventory gameInventory = new GameInventory();
 
@@ -14,9 +14,9 @@ public class Main {
             System.out.println("\nGame Inventory CLI");
             System.out.println("Choose an option(1 - 5):");
             System.out.println("1. List all games \n2. Add Game \n3. Remove Game \n4. Search for Game \n5. Exit");
-            int usrOption = Integer.parseInt(scanner.nextLine());
+            int usrOption = intInputValidator(scanner);
 
-            switch (usrOption){
+            switch (usrOption) {
                 case 1 -> listGames(gameInventory);
                 case 2 -> addGame(scanner, gameInventory);
                 case 3 -> removeGame(scanner, gameInventory);
@@ -35,14 +35,14 @@ public class Main {
 
         System.out.println("1. ACTION | 2. RPG |  3. SHOOTER | 4. SPORTS | 5. OTHER");
         System.out.println("Enter game genre(1 - 5): ");
-        int gameGenreId = Integer.parseInt(scanner.nextLine());
+        int gameGenreId = intInputValidator(scanner, 1, 5);
 
         System.out.println("1. PC | 2. PS5 | 3. XBOX | 4. SWITCH | 5. OTHER");
         System.out.println("Enter game console(1 - 5): ");
-        int gameConsoleId = Integer.parseInt(scanner.nextLine());
+        int gameConsoleId = intInputValidator(scanner, 1, 5);
 
         System.out.println("Enter game release year: ");
-        int gameReleaseYear = Integer.parseInt(scanner.nextLine());
+        int gameReleaseYear = intInputValidator(scanner, 1958, 2027);
 
         Genre gameGenre = Genre.getGenreFromId(gameGenreId);
         Console gameConsole = Console.getConsoleFromId(gameConsoleId);
@@ -85,12 +85,34 @@ public class Main {
 
         Game foundGame = gameInventory.searchForGame(searchGameTitle);
 
-        if (foundGame == null){
+        if (foundGame == null) {
             System.out.println("Game not found");
             return;
         } else {
             System.out.println(foundGame);
         }
+    }
+
+    private static int intInputValidator(Scanner scanner) {
+        while (true) {
+            try {
+                return Integer.parseInt(scanner.nextLine());
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid number. Please enter digits only.");
+            }
+        }
+    }
+
+    private static int intInputValidator(Scanner scanner, int min, int max) {
+        while (true) {
+                int input = intInputValidator(scanner);
+                if (input > max || input < min) {
+                    System.out.println("Must be between " + min + " and " + max);
+                    continue;
+                }
+                return input;
+        }
+
     }
 
 }
