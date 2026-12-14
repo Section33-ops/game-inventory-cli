@@ -16,10 +16,6 @@ public class Game {
         this.releaseYear = releaseYear;
     }
 
-    Game(String title){
-        this.title = title;
-    }
-
     public int getGameId() {
         return gameId;
     }

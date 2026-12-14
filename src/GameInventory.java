@@ -1,10 +1,7 @@
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public class GameInventory {
-//    private final ArrayList<Game> games = new ArrayList<>();
     private final HashMap<Integer, Game> games = new HashMap<>();
 
     public void addGame(String gameTitle, Genre gameGenre, Console gameConsole, int gameReleaseYear) {
