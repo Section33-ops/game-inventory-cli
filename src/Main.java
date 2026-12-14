@@ -22,7 +22,7 @@ public class Main {
                 case 3 -> removeGame(scanner, gameInventory);
                 case 4 -> searchForGame(scanner, gameInventory);
                 case 5 -> isRunning = false;
-                default -> System.out.println("Invalid option. Please choose 1 - 4.");
+                default -> System.out.println("Invalid option. Please choose 1 - 5.");
             }
         }
     }
