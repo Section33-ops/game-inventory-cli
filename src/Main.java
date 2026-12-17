@@ -5,7 +5,7 @@ public class Main {
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        GameInventory gameInventory = new GameInventory();
+        GameRepository gameInventory = new GameInventory();
 
         boolean isRunning = true;
 
@@ -26,7 +26,7 @@ public class Main {
         }
     }
 
-    public static void addGame(Scanner scanner, GameInventory gameInventory) {
+    public static void addGame(Scanner scanner, GameRepository gameInventory) {
         System.out.println("Add Game");
 
         System.out.println("Enter game title: ");
@@ -51,7 +51,7 @@ public class Main {
         System.out.printf("%s added.", gameTitle);
     }
 
-    public static void listGames(GameInventory gameInventory) {
+    public static void listGames(GameRepository gameInventory) {
         Map<Integer, Game> games = gameInventory.getAllGames();
         System.out.println("Games: ");
 
@@ -65,7 +65,7 @@ public class Main {
         }
     }
 
-    public static void removeGame(Scanner scanner, GameInventory gameInventory) {
+    public static void removeGame(Scanner scanner, GameRepository gameInventory) {
         System.out.println("Remove a game\nEnter game title:");
         String removeGameTitle = scanner.nextLine();
 
@@ -78,7 +78,7 @@ public class Main {
         }
     }
 
-    public static void searchForGame(Scanner scanner, GameInventory gameInventory) {
+    public static void searchForGame(Scanner scanner, GameRepository gameInventory) {
         System.out.println("Search for a game\nEnter game title:");
         String searchGameTitle = scanner.nextLine();
 

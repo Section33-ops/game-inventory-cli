@@ -1,7 +1,7 @@
 import java.util.HashMap;
 import java.util.Map;
 
-public class GameInventory {
+public class GameInventory implements GameRepository {
     private final HashMap<Integer, Game> games = new HashMap<>();
 
     public void addGame(String gameTitle, Genre gameGenre, Console gameConsole, int gameReleaseYear) {
