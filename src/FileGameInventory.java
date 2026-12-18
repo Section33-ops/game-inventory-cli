@@ -5,6 +5,7 @@ import java.util.Map;
 public class FileGameInventory implements GameRepository {
 
     private final HashMap<Integer, Game> games = new HashMap<>();
+    private static final String FILE_PATH = "games.csv";
 
     public FileGameInventory() {
         getGamesFromFile();
@@ -56,15 +57,13 @@ public class FileGameInventory implements GameRepository {
     }
 
     private void saveGameArrayToFile() {
-        String filePath = "games.csv";
 
-        try (FileWriter writer = new FileWriter(filePath)) {
+        try (FileWriter writer = new FileWriter(FILE_PATH)) {
             String content;
             for (Game g : games.values()) {
                 content = formatGameAsCsv(g);
 
                 writer.write(content);
-//                System.out.println(content + " Saved to file");
             }
         } catch (FileNotFoundException e) {
             System.out.println("File path not found");
@@ -74,13 +73,11 @@ public class FileGameInventory implements GameRepository {
     }
 
     private void saveGameToFile(Game game) {
-        String filePath = "games.csv";
 
-        try (FileWriter writer = new FileWriter(filePath, true)) {
+        try (FileWriter writer = new FileWriter(FILE_PATH, true)) {
             String content = formatGameAsCsv(game);
 
             writer.write(content);
-//            System.out.println("Saved to file");
         } catch (
                 FileNotFoundException e) {
             System.out.println("File path not found");
@@ -99,13 +96,7 @@ public class FileGameInventory implements GameRepository {
                     continue;
                 }
 
-                String[] columns = line.split(",");
-//                System.out.println("Game id: " + columns[0]);
-//                System.out.println("Game title: " + columns[1]);
-//                System.out.println("Game genre: " + columns[2]);
-//                System.out.println("Game console: " + columns[3]);
-//                System.out.println("Game release year: " + columns[4]);
-//                System.out.println(" ");
+                String[] columns = line.split("\\|");
 
                 String gameTitle = columns[1].trim();
                 Genre gameGenre = Genre.valueOf(columns[2].trim());
@@ -130,7 +121,7 @@ public class FileGameInventory implements GameRepository {
         Genre gameGenre = game.getGenre();
         Console gameConsole = game.getConsole();
         int gameReleaseYear = game.getReleaseYear();
-        return String.join(",", String.valueOf(gameId), gameTitle, String.valueOf(gameGenre), String.valueOf(gameConsole), String.valueOf(gameReleaseYear)) + System.lineSeparator();
+        return String.join("|", String.valueOf(gameId), gameTitle, String.valueOf(gameGenre), String.valueOf(gameConsole), String.valueOf(gameReleaseYear)) + System.lineSeparator();
     }
 
 }
