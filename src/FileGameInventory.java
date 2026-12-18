@@ -39,6 +39,7 @@ public class FileGameInventory implements GameRepository {
 
         if (idToRemove != -1) {
             games.remove(idToRemove);
+            saveGameArrayToFile();
             return true;
         } else {
             return false;
@@ -50,10 +51,10 @@ public class FileGameInventory implements GameRepository {
         saveGameToFile(game);
     }
 
-    private void saveGameToFileFromArray(Game game) {
+    private void saveGameArrayToFile() {
         String filePath = "games.csv";
 
-        try (FileWriter writer = new FileWriter(filePath, true)) {
+        try (FileWriter writer = new FileWriter(filePath)) {
             String content;
             for (Game g : games.values()) {
                 int gameId = g.getGameId();
@@ -61,10 +62,10 @@ public class FileGameInventory implements GameRepository {
                 Genre gameGenre = g.getGenre();
                 Console gameConsole = g.getConsole();
                 int gameReleaseYear = g.getReleaseYear();
-                content = String.join(",", String.valueOf(gameId), gameTitle, String.valueOf(gameGenre), String.valueOf(gameConsole), String.valueOf(gameReleaseYear), "\n");
+                content = String.join(",", String.valueOf(gameId), gameTitle, String.valueOf(gameGenre), String.valueOf(gameConsole), String.valueOf(gameReleaseYear)) + System.lineSeparator();
 
                 writer.write(content);
-                System.out.println(content + " Saved to file");
+//                System.out.println(content + " Saved to file");
             }
         } catch (FileNotFoundException e) {
             System.out.println("File path not found");
