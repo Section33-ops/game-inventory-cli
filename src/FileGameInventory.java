@@ -61,12 +61,7 @@ public class FileGameInventory implements GameRepository {
         try (FileWriter writer = new FileWriter(filePath)) {
             String content;
             for (Game g : games.values()) {
-                int gameId = g.getGameId();
-                String gameTitle = g.getTitle();
-                Genre gameGenre = g.getGenre();
-                Console gameConsole = g.getConsole();
-                int gameReleaseYear = g.getReleaseYear();
-                content = String.join(",", String.valueOf(gameId), gameTitle, String.valueOf(gameGenre), String.valueOf(gameConsole), String.valueOf(gameReleaseYear)) + System.lineSeparator();
+                content = formatGameAsCsv(g);
 
                 writer.write(content);
 //                System.out.println(content + " Saved to file");
@@ -82,13 +77,7 @@ public class FileGameInventory implements GameRepository {
         String filePath = "games.csv";
 
         try (FileWriter writer = new FileWriter(filePath, true)) {
-            String content;
-            int gameId = game.getGameId();
-            String gameTitle = game.getTitle();
-            Genre gameGenre = game.getGenre();
-            Console gameConsole = game.getConsole();
-            int gameReleaseYear = game.getReleaseYear();
-            content = String.join(",", String.valueOf(gameId), gameTitle, String.valueOf(gameGenre), String.valueOf(gameConsole), String.valueOf(gameReleaseYear)) + System.lineSeparator();
+            String content = formatGameAsCsv(game);
 
             writer.write(content);
 //            System.out.println("Saved to file");
@@ -133,6 +122,15 @@ public class FileGameInventory implements GameRepository {
         } catch (IOException e) {
             System.out.println("Something went wrong");
         }
+    }
+
+    private String formatGameAsCsv(Game game) {
+        int gameId = game.getGameId();
+        String gameTitle = game.getTitle();
+        Genre gameGenre = game.getGenre();
+        Console gameConsole = game.getConsole();
+        int gameReleaseYear = game.getReleaseYear();
+        return String.join(",", String.valueOf(gameId), gameTitle, String.valueOf(gameGenre), String.valueOf(gameConsole), String.valueOf(gameReleaseYear)) + System.lineSeparator();
     }
 
 }
