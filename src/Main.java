@@ -5,11 +5,9 @@ public class Main {
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        FileGameInventory gameInventory = new FileGameInventory();
+        GameRepository gameInventory = new FileGameInventory();
 
         boolean isRunning = true;
-
-        gameInventory.getGamesFromFile();
 
         while (isRunning) {
             System.out.println("\nGame Inventory CLI");

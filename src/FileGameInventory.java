@@ -6,6 +6,10 @@ public class FileGameInventory implements GameRepository {
 
     private final HashMap<Integer, Game> games = new HashMap<>();
 
+    public FileGameInventory() {
+        getGamesFromFile();
+    }
+
     public void addGame(String gameTitle, Genre gameGenre, Console gameConsole, int gameReleaseYear) {
 
         Game game = new Game(gameTitle, gameGenre, gameConsole, gameReleaseYear);
@@ -96,7 +100,7 @@ public class FileGameInventory implements GameRepository {
         }
     }
 
-    public void getGamesFromFile() {
+    private void getGamesFromFile() {
         String filePath = "games.csv";
 
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
