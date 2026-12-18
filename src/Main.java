@@ -9,8 +9,6 @@ public class Main {
 
         boolean isRunning = true;
 
-        gameInventory.getGamesFromFile();
-
         while (isRunning) {
             System.out.println("\nGame Inventory CLI");
             System.out.println("Choose an option(1 - 5):");
